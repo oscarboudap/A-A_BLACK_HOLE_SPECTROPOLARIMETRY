@@ -1,0 +1,340 @@
+
+		XSPEC version: 12.15.1
+	Build Date/Time: Fri Sep 25 19:37:36 2026
+
+
+Executing script file "/mnt/c/Users/oscar/Documents/A&A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/PHASE2_3_NICER_FEK_FIT.xcm" ...
+
+
+!XSPEC12>query yes
+
+!XSPEC12>data 1:1 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/reprocessed/NICER/6557010301/spectral_products/ni6557010301_matchedmpu7_sr_matched_3c50.pha
+
+1 spectrum  in use
+ 
+Spectral Data File: /mnt/c/Users/oscar/Documents/A&A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/reprocessed/NICER/6557010301/spectral_products/ni6557010301_matchedmpu7_sr_matched_3c50.pha  Spectrum 1
+Net count rate (cts/s) for Spectrum:1  1.239e+03 +/- 1.241e+00
+ Assigned to Data Group 1 and Plot Group 1
+  Noticed Channels:  1-1479
+  Telescope: NICER Instrument: XTI  Channel Type: PI
+  Exposure Time: 1502 sec
+ Using fit statistic: chi
+ No response loaded.
+
+***Warning!  One or more spectra are missing responses,
+               and are not suitable for fit.
+
+!XSPEC12>resp 1 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/reprocessed/NICER/6557010301/spectral_products/ni6557010301_matchedmpu7_matched_3c50.rmf
+
+!XSPEC12>response 1 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/reprocessed/NICER/6557010301/spectral_products/ni6557010301_matchedmpu7_matched_3c50.rmf
+Warning: RMF DETNAM keyword (99) is not consistent with that in spectrum (NONE)
+Response successfully loaded.
+
+!XSPEC12>arf 1 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/reprocessed/NICER/6557010301/spectral_products/ni6557010301_matchedmpu7_matched_3c50.arf
+Arf successfully loaded.
+
+!XSPEC12>back 1 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/reprocessed/NICER/6557010301/spectral_products/ni6557010301_matchedmpu7_bg_matched_3c50.pha
+
+!XSPEC12>backgrnd 1 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/reprocessed/NICER/6557010301/spectral_products/ni6557010301_matchedmpu7_bg_matched_3c50.pha
+Net count rate (cts/s) for Spectrum:1  1.237e+03 +/- 1.241e+00 (99.9 % total)
+
+!XSPEC12>ignore bad
+
+ignore:     0 channels ignored from  source number 1
+
+!XSPEC12>ignore **-2.0 10.0-**
+   178 channels (1-178) ignored in spectrum #     1
+   502 channels (978-1479) ignored in spectrum #     1
+
+
+!XSPEC12>statistic chi
+Default fit statistic is set to: Chi-Squared
+   This will apply to all current and newly loaded spectra.
+
+!XSPEC12>model tbabs*(diskbb+powerlaw)*gabs  ;  7.0 0.01 0.1 0.1 20.0 20.0  ;  1.9 0.01 0.1 0.1 5.0 5.0  ;  100.0 1.0 0.001 0.001 1e6 1e6  ;  2.2 0.01 0.5 0.5 4.0 4.0  ;  0.1 0.01 1e-7 1e-7 100.0 100.0  ;  6.7 0.01 6.4 6.4 7.2 7.2  ;  0.15 0.01 0.05 0.05 0.5 0.5  ;  0.05 0.01 0.0 0.0 3.0 3.0
+
+========================================================================
+Model TBabs<1>(diskbb<2> + powerlaw<3>)gabs<4> Source No.: 1   Active/On
+Model Model Component  Parameter  Unit     Value
+ par  comp
+   1    1   TBabs      nH         10^22    7.00000      +/-  0.0          
+   2    2   diskbb     Tin        keV      1.90000      +/-  0.0          
+   3    2   diskbb     norm                100.000      +/-  0.0          
+   4    3   powerlaw   PhoIndex            2.20000      +/-  0.0          
+   5    3   powerlaw   norm                0.100000     +/-  0.0          
+   6    4   gabs       LineE      keV      6.70000      +/-  0.0          
+   7    4   gabs       Sigma      keV      0.150000     +/-  0.0          
+   8    4   gabs       Strength   keV      5.00000E-02  +/-  0.0          
+________________________________________________________________________
+
+
+Fit statistic  : Chi-Squared                110631.1     using 799 bins.
+
+Test statistic : Chi-Squared                110631.1     using 799 bins.
+ Null hypothesis probability of 0.0e+00 with 791 degrees of freedom
+ Current data and model not fit yet.
+
+!XSPEC12>fit 1000
+                                   Parameters
+Chi-Squared  |beta|/N    Lvl          1:nH         2:Tin        3:norm    4:PhoIndex        5:norm       6:LineE       7:Sigma    8:Strength
+14829.9      6244.39      -1       7.80507       1.92029       137.492       1.27405     0.0577767       6.64183     0.0982310     0.0111497
+5528.9       21052.1      -2       7.64494       1.90132       123.736      0.868825      0.329638       6.63367     0.0739758    0.00519213
+715.862      14056.8      -3       7.57147       1.93274       116.275      0.745240      0.381762       6.64843     0.0539467   0.000235674
+659.297      1416.66      -4       7.51836       1.98667       105.207      0.797873      0.370710       6.92101     0.0518591   0.000115603
+638.352      936.369      -4       7.51122       1.99582       104.996      0.779388      0.340671       6.57855     0.0504948   2.55588e-05
+637.003      183.843      -4       7.50298       2.00378       103.593      0.774891      0.334533       6.92140      0.344410   2.91619e-08
+636.994      72.8977       0       7.50292       2.00379       103.594      0.774879      0.334543       6.62188      0.450107   9.52833e-09
+==========================================================================================
+ Variances and Principal Axes
+                 1        2        3        4        5        6        7        8  
+ 5.8210E-07|  0.0467  -0.9309  -0.0045   0.1717  -0.3139  -0.0000  -0.0000   0.0575  
+ 1.2433E-05|  0.1833  -0.2568  -0.0046  -0.4250   0.4214   0.0000   0.0000  -0.7364  
+ 2.7792E-05|  0.1855  -0.2028  -0.0039  -0.4789   0.4907  -0.0000  -0.0000   0.6741  
+ 1.8243E-04|  0.9580   0.1427  -0.0039   0.0805  -0.2351   0.0000  -0.0000   0.0077  
+ 3.0773E-01|  0.1094  -0.0779   0.1177   0.7389   0.6497  -0.0000   0.0000  -0.0009  
+ 7.8689E+01|  0.0074  -0.0036  -0.9930   0.0904   0.0755  -0.0000  -0.0000   0.0004  
+ 3.1943E+09| -0.0000   0.0000  -0.0000   0.0000   0.0000  -0.8181   0.5750   0.0000  
+ 5.2630E+09| -0.0000   0.0000   0.0000  -0.0000  -0.0000  -0.5750  -0.8181  -0.0000  
+------------------------------------------------------------------------------------------
+
+================================================================================================
+  Covariance Matrix
+        1           2           3           4           5           6           7           8   
+   8.169e-03  -4.696e-03  -5.765e-01   7.769e-02   6.596e-02   1.748e+02   1.824e+02   1.868e-04
+  -4.696e-03   2.894e-03   2.781e-01  -4.332e-02  -3.699e-02  -1.654e+02  -3.244e+01  -8.250e-05
+  -5.765e-01   2.781e-01   7.849e+01  -7.090e+00  -5.922e+00  -1.657e+04  -6.403e+04  -3.022e-02
+   7.769e-02  -4.332e-02  -7.090e+00   8.145e-01   6.879e-01   2.297e+03   3.821e+03   2.470e-03
+   6.596e-02  -3.699e-02  -5.922e+00   6.879e-01   5.813e-01   2.015e+03   3.152e+03   2.064e-03
+   1.748e+02  -1.654e+02  -1.657e+04   2.297e+03   2.015e+03   3.878e+09   9.732e+08   9.518e+01
+   1.824e+02  -3.244e+01  -6.403e+04   3.821e+03   3.152e+03   9.732e+08   4.579e+09   1.931e+02
+   1.868e-04  -8.250e-05  -3.022e-02   2.470e-03   2.064e-03   9.518e+01   1.931e+02   3.828e-05
+------------------------------------------------------------------------------------------------
+
+========================================================================
+Model TBabs<1>(diskbb<2> + powerlaw<3>)gabs<4> Source No.: 1   Active/On
+Model Model Component  Parameter  Unit     Value
+ par  comp
+   1    1   TBabs      nH         10^22    7.50292      +/-  9.03814E-02  
+   2    2   diskbb     Tin        keV      2.00379      +/-  5.37995E-02  
+   3    2   diskbb     norm                103.594      +/-  8.85971      
+   4    3   powerlaw   PhoIndex            0.774879     +/-  0.902486     
+   5    3   powerlaw   norm                0.334543     +/-  0.762417     
+   6    4   gabs       LineE      keV      6.62188      +/-  6.22766E+04  
+   7    4   gabs       Sigma      keV      0.450107     +/-  6.76684E+04  
+   8    4   gabs       Strength   keV      9.52833E-09  +/-  6.18734E-03  
+________________________________________________________________________
+
+
+Fit statistic  : Chi-Squared                  636.99     using 799 bins.
+
+Test statistic : Chi-Squared                  636.99     using 799 bins.
+ Null hypothesis probability of 1.00e+00 with 791 degrees of freedom
+
+!XSPEC12>error 2.706 8
+ Parameter   Confidence Range (2.706)
+                                   Parameters
+Chi-Squared  |beta|/N    Lvl          1:nH         2:Tin        3:norm    4:PhoIndex        5:norm       6:LineE       7:Sigma    8:Strength
+636.971      2.09573       0       7.50243       2.00432       103.526      0.774520      0.333893       6.50066      0.499989   1.03907e-11
+==========================================================================================
+ Variances and Principal Axes
+                 1        2        3        4        5        6        7        8  
+ 2.5002E-07|  0.0000   0.7089  -0.0007   0.0001   0.0000  -0.0000   0.0000  -0.7053  
+ 2.5002E-05|  0.0000   0.0000   0.0031   0.6596  -0.7516   0.0000  -0.0000   0.0001  
+ 7.3142E-03|  1.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000  
+ 2.9876E-01|  0.0000  -0.0000  -0.1227  -0.7457  -0.6549   0.0000  -0.0000   0.0000  
+ 5.6400E+01|  0.0000  -0.0008  -0.9924   0.0942   0.0786   0.0000  -0.0000   0.0001  
+ 5.1149E+02|  0.0000  -0.7053   0.0005  -0.0000  -0.0001   0.0000   0.0000  -0.7089  
+ 6.9620E+12|  0.0000   0.0000   0.0000  -0.0000  -0.0000   1.0000   0.0000  -0.0000  
+ 2.8557E+26|  0.0000   0.0000  -0.0000   0.0000   0.0000  -0.0000   1.0000   0.0000  
+------------------------------------------------------------------------------------------
+
+================================================================================================
+  Covariance Matrix
+        1           2           3           4           5           6           7           8   
+   7.314e-03  -4.327e-03  -4.377e-01   6.653e-02   5.654e-02  -2.693e+04   4.277e+10   8.321e+02
+  -4.327e-03   2.735e-03   2.185e-01  -3.853e-02  -3.293e-02   1.040e+04  -1.786e+10  -3.474e+02
+  -4.377e-01   2.185e-01   5.569e+01  -5.258e+00  -4.385e+00   4.115e+06  -6.115e+12  -1.190e+05
+   6.653e-02  -3.853e-02  -5.258e+00   6.678e-01   5.644e-01  -3.351e+05   5.198e+11   1.011e+04
+   5.654e-02  -3.293e-02  -4.385e+00   5.644e-01   4.773e-01  -2.777e+05   4.320e+11   8.405e+03
+  -2.693e+04   1.040e+04   4.115e+06  -3.351e+05  -2.777e+05   1.243e+14  -1.831e+20  -3.562e+12
+   4.277e+10  -1.786e+10  -6.115e+12   5.198e+11   4.320e+11  -1.831e+20   2.856e+26   5.556e+18
+   8.321e+02  -3.474e+02  -1.190e+05   1.011e+04   8.405e+03  -3.562e+12   5.556e+18   1.081e+11
+------------------------------------------------------------------------------------------------
+
+========================================================================
+Model TBabs<1>(diskbb<2> + powerlaw<3>)gabs<4> Source No.: 1   Active/On
+Model Model Component  Parameter  Unit     Value
+ par  comp
+   1    1   TBabs      nH         10^22    7.50243      +/-  8.55230E-02  
+   2    2   diskbb     Tin        keV      2.00432      +/-  5.22938E-02  
+   3    2   diskbb     norm                103.526      +/-  7.46281      
+   4    3   powerlaw   PhoIndex            0.774520     +/-  0.817175     
+   5    3   powerlaw   norm                0.333893     +/-  0.690859     
+   6    4   gabs       LineE      keV      6.50066      +/-  1.11508E+07  
+   7    4   gabs       Sigma      keV      0.499989     +/-  1.68989E+13  
+   8    4   gabs       Strength   keV      1.03907E-11  +/-  3.28767E+05  
+________________________________________________________________________
+
+
+Fit statistic  : Chi-Squared                  636.97     using 799 bins.
+
+Test statistic : Chi-Squared                  636.97     using 799 bins.
+ Null hypothesis probability of 1.00e+00 with 791 degrees of freedom
+***Warning: New best fit found, fit parameters will be set to new values.
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+                                   Parameters
+Chi-Squared  |beta|/N    Lvl          1:nH         2:Tin        3:norm    4:PhoIndex        5:norm       6:LineE       7:Sigma    8:Strength
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+636.959      8.50817       2       7.50137       2.00561       103.315      0.774079      0.332759       6.50066      0.499989       0.00000
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+636.959      8.50816       2       7.50137       2.00561       103.315      0.774079      0.332759       6.50066      0.499989       0.00000
+======================================================================
+ Variances and Principal Axes
+                 1        2        3        4        5        8  
+ 3.3700E-07|  0.0480  -0.9336  -0.0046   0.1678  -0.3111   0.0326  
+ 1.7249E-05|  0.2637  -0.3168  -0.0062  -0.6264   0.6337  -0.1902  
+ 1.0953E-04| -0.2602  -0.0758   0.0017  -0.1437   0.2072   0.9290  
+ 1.9740E-04|  0.9213   0.1270  -0.0031   0.0427  -0.1830   0.3158  
+ 3.4044E-01|  0.1077  -0.0780   0.1067   0.7418   0.6485  -0.0063  
+ 8.7648E+01| -0.0063   0.0027   0.9943  -0.0824  -0.0681  -0.0010  
+----------------------------------------------------------------------
+
+========================================================================
+  Covariance Matrix
+        1           2           3           4           5           6   
+   7.647e-03  -4.314e-03  -5.484e-01   7.297e-02   6.156e-02   3.475e-04
+  -4.314e-03   2.698e-03   2.289e-01  -3.890e-02  -3.310e-02  -6.132e-05
+  -5.484e-01   2.289e-01   8.665e+01  -7.151e+00  -5.908e+00  -8.635e-02
+   7.297e-02  -3.890e-02  -7.151e+00   7.821e-01   6.552e-01   5.530e-03
+   6.156e-02  -3.310e-02  -5.908e+00   6.552e-01   5.493e-01   4.509e-03
+   3.475e-04  -6.132e-05  -8.635e-02   5.530e-03   4.509e-03   2.140e-04
+------------------------------------------------------------------------
+
+========================================================================
+Model TBabs<1>(diskbb<2> + powerlaw<3>)gabs<4> Source No.: 1   Active/On
+Model Model Component  Parameter  Unit     Value
+ par  comp
+   1    1   TBabs      nH         10^22    7.50137      +/-  8.74443E-02  
+   2    2   diskbb     Tin        keV      2.00561      +/-  5.19426E-02  
+   3    2   diskbb     norm                103.315      +/-  9.30841      
+   4    3   powerlaw   PhoIndex            0.774079     +/-  0.884350     
+   5    3   powerlaw   norm                0.332759     +/-  0.741124     
+   6    4   gabs       LineE      keV      6.50066      +/-  -1.00000     
+   7    4   gabs       Sigma      keV      0.499989     +/-  -1.00000     
+   8    4   gabs       Strength   keV      0.0          +/-  1.46291E-02  
+________________________________________________________________________
+
+
+Fit statistic  : Chi-Squared                  636.96     using 799 bins.
+
+Test statistic : Chi-Squared                  636.96     using 799 bins.
+ Null hypothesis probability of 1.00e+00 with 791 degrees of freedom
+***Warning: New best fit found, fit parameters will be set to new values.
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+***Warning: Parameter pegged at hard limit: 0
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+Apparent non-monotonicity in statistic space detected.
+Current bracket values 0.00934706, 0.00935163
+and delta stat 2.54162, 2.79739
+but latest trial 0.00935159 gives 2.79745
+Suggest that you check this result using the steppar command.
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+***Warning: Zero alpha-matrix diagonal element for parameter 6
+***Warning: Zero alpha-matrix diagonal element for parameter 7
+ Parameter 6 is pegged at 6.50066 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+ Parameter 7 is pegged at 0.499989 due to zero or negative pivot element, likely
+ caused by the fit being insensitive to the parameter.
+     8            0   0.00934935    (0,0.00934935)
+
+!XSPEC12>show fit
+
+Fit statistic  : Chi-Squared                  636.96     using 799 bins.
+
+Test statistic : Chi-Squared                  636.96     using 799 bins.
+ Null hypothesis probability of 1.00e+00 with 791 degrees of freedom
+
+!XSPEC12>simftest 4 200 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/PHASE2_3_FEK_LRT_SIMULATIONS.txt 0
+
+!XSPEC12>::tcl::namespace::current
+
+!XSPEC12>simftest 4 200 /mnt/c/Users/oscar/Documents/A;A_BLACK_HOLE_SPECTROPOLARIMETRY/data/phase2_3/PHASE2_3_FEK_LRT_SIMULATIONS.txt 0
+Out of 200 simulations 50 had a likelihood ratio < that for the data.
+Probability that data are consistent with model without extra component = 0.75
+
+!XSPEC12>show fit
+
+Fit statistic  : Chi-Squared                  636.96     using 799 bins.
+
+Test statistic : Chi-Squared                  636.96     using 799 bins.
+ Null hypothesis probability of 1.00e+00 with 791 degrees of freedom
+ Current data and model not fit yet.
+
+!XSPEC12>exit
+ XSPEC: quit
+
+!XSPEC12>tclexit
+tbvabs Version 2.3
+Cosmic absorption with grains and H2, modified from
+Wilms, Allen, & McCray, 2000, ApJ 542, 914-924
+Questions: Joern Wilms
+joern.wilms@sternwarte.uni-erlangen.de
+joern.wilms@fau.de
+
+http://pulsar.sternwarte.uni-erlangen.de/wilms/research/tbabs/
+
+PLEASE NOTICE:
+To get the model described by the above paper
+you will also have to set the abundances:
+   abund wilm
+
+Note that this routine ignores the current cross section setting
+as it always HAS to use the Verner cross sections as a baseline.
